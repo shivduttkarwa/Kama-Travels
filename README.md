@@ -1,185 +1,109 @@
-# Kama Travels - Modern React Travel Website
+# Kama Travels
 
-A stunning, modern travel website built with React, Three.js, GSAP animations, and styled-components. Features immersive 3D elements, smooth animations, and a responsive design perfect for a luxury travel company.
+Marketing website for Kama Travels, an India-based travel agency. It is a single-page React app with tour packages, destinations, services, a booking enquiry form, contact details and legal pages.
 
-## ✨ Features
+Live site: https://kamatravels.in
 
-- **🌍 3D Hero Section** - Interactive Three.js globe with floating particles
-- **🎨 Modern Design** - Sleek UI with gradient backgrounds and glass morphism effects
-- **📱 Fully Responsive** - Optimized for all devices and screen sizes
-- **🎬 GSAP Animations** - Smooth scroll-triggered animations throughout
-- **🏨 Service Showcase** - Animated cards highlighting travel services
-- **🏝️ Destination Gallery** - Interactive destination filtering and previews
-- **💬 Testimonials Carousel** - Auto-advancing customer reviews
-- **📞 Contact Form** - Professional contact section with form validation
-- **⚡ Fast Loading** - Built with Vite for optimal performance
+## Tech stack
 
-## 🚀 Tech Stack
+| | |
+|---|---|
+| Framework | React 18 |
+| Build tool | Vite 8 |
+| Routing | React Router 6 (`BrowserRouter`) |
+| Styling | styled-components 6, with shared theme tokens in `src/styles/GlobalStyles.js` |
+| Animation | GSAP 3 with ScrollTrigger |
 
-- **React 18** - Modern React with hooks
-- **Vite** - Lightning-fast build tool
-- **Three.js** - 3D graphics and animations
-- **@react-three/fiber** - React renderer for Three.js
-- **@react-three/drei** - Useful helpers for Three.js
-- **GSAP** - Professional-grade animations
-- **Styled Components** - CSS-in-JS styling
-- **Framer Motion** - Additional animation library
+There is no backend, database or CMS. All content is stored in the source files.
 
-## 📦 Installation
+## Getting started
 
-1. Clone the repository:
-   ```bash
-   git clone <repository-url>
-   cd kama-travels-react
-   ```
+Requires **Node.js 20.19+ or 22.12+**.
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+```bash
+npm install
+npm run dev       # dev server at http://localhost:3000
+npm run build     # production build into dist/
+npm run preview   # serve the production build locally
+```
 
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
+## Pages
 
-4. Open your browser to `http://localhost:3000`
+| Route | File |
+|---|---|
+| `/` | `src/pages/HomePage.jsx` (built from the files in `src/sections/`) |
+| `/packages` | `src/pages/PackagesPage.jsx` |
+| `/packages/:slug` | `src/pages/PackageDetailPage.jsx` |
+| `/destinations` | `src/pages/DestinationsPage.jsx` |
+| `/services` | `src/pages/ServicesPage.jsx` |
+| `/locations` | `src/pages/LocationsPage.jsx` |
+| `/booking` | `src/pages/BookingPage.jsx` |
+| `/contact` | `src/pages/ContactPage.jsx` |
+| `/faq` | `src/pages/FAQPage.jsx` |
+| `/privacy-policy` | `src/pages/PrivacyPolicyPage.jsx` |
+| `/terms-conditions` | `src/pages/TermsConditionsPage.jsx` |
+| `/cancellation-policy` | `src/pages/CancellationPolicyPage.jsx` |
 
-## 🛠️ Available Scripts
+All routes are declared in `src/App.jsx`.
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run lint` - Run ESLint
-
-## 📁 Project Structure
+## Project structure
 
 ```
+public/
+  assets/images/     hero background images for the inner pages
+  assets/logo/       site logo
+  assets/videos/     home page hero video
+  404.html           GitHub Pages SPA redirect (see Deployment)
+  CNAME              custom domain for GitHub Pages
 src/
-├── components/          # Reusable components
-│   ├── Header.jsx      # Navigation header
-│   └── Footer.jsx      # Site footer
-├── sections/           # Page sections
-│   ├── Hero.jsx        # 3D hero section
-│   ├── Services.jsx    # Services showcase
-│   ├── Destinations.jsx # Destination gallery
-│   ├── Testimonials.jsx # Customer reviews
-│   └── Contact.jsx     # Contact form
-├── styles/             # Styled components
-│   └── GlobalStyles.js # Theme and global styles
-├── App.jsx            # Main app component
-├── main.jsx           # Entry point
-└── index.css          # Global CSS
+  App.jsx            router, global styles, first-load splash screen
+  main.jsx           entry point
+  components/        Header, Footer, shared HeroSection, page transition wrapper
+  sections/          home page sections: Hero, Services, Destinations, Testimonials, Contact
+  pages/             one component per route
+  data/packages.js   tour package data for the list and detail pages
+  hooks/             useHeroReveal: fades in hero text after the splash screen
+  styles/            theme tokens (colours, fonts, breakpoints) and the Container component
 ```
 
-## 🎨 Customization
+### How the app works
 
-### Colors & Theme
-Update the theme object in `src/styles/GlobalStyles.js`:
+- On first load, `App.jsx` shows a 2-second branded splash screen. `AppReadyContext` then switches to `true`, and `useHeroReveal` fades in the hero heading on the pages that use it.
+- Each route is wrapped in `AdvancedPageTransition` for the transition between pages.
+- Most components define their styles with styled-components in the same file and read colours and breakpoints from `theme`.
+- Files in `public/` are referenced with `import.meta.env.BASE_URL`, so the site still works if it is deployed under a sub-path.
 
-```javascript
-export const theme = {
-  colors: {
-    primary: '#667eea',
-    secondary: '#764ba2',
-    // ... add your brand colors
-  }
-}
-```
+## Editing content
 
-### Content
-- **Services**: Edit the `services` array in `src/sections/Services.jsx`
-- **Destinations**: Update the `destinations` array in `src/sections/Destinations.jsx`
-- **Testimonials**: Modify the `testimonials` array in `src/sections/Testimonials.jsx`
-- **Contact Info**: Update contact details in `src/sections/Contact.jsx`
+| Content | Where |
+|---|---|
+| Tour packages (price, itinerary, inclusions) | `src/data/packages.js`. Each entry's `slug` becomes its `/packages/:slug` URL. |
+| Destinations | `destinations` array in `src/pages/DestinationsPage.jsx` and a shorter list in `src/sections/Destinations.jsx` |
+| Services | `services` array in `src/pages/ServicesPage.jsx` and in `src/sections/Services.jsx` |
+| Testimonials | `testimonialData` in `src/sections/Testimonials.jsx` |
+| Cities served | `src/pages/LocationsPage.jsx` |
+| Colours, fonts, breakpoints | `theme` in `src/styles/GlobalStyles.js` |
 
-### 3D Elements
-The Three.js scene is in `src/sections/Hero.jsx`. Customize:
-- Sphere material and distortion effects
-- Particle systems and stars
-- Camera angles and controls
-- Lighting and colors
+The phone number and email address are typed directly into several files: `src/sections/Contact.jsx`, `src/pages/ContactPage.jsx`, `src/pages/BookingPage.jsx`, `src/pages/PrivacyPolicyPage.jsx` and `src/pages/CancellationPolicyPage.jsx`. When they change, update all of these files.
 
-## 🌟 Key Components
+## Deployment
 
-### Hero Section
-- Interactive 3D sphere with mesh distortion
-- Floating particle background
-- Animated text reveals with GSAP
-- Smooth scroll indicator
+The site is currently hosted on **GitHub Pages**. `.github/workflows/deploy.yml` builds and deploys it every time someone pushes to `master`.
 
-### Services Section
-- Hover-animated service cards
-- Scroll-triggered stagger animations
-- Modern glassmorphism design
-- Feature lists with checkmarks
+Three files exist only for GitHub Pages:
 
-### Destinations Gallery
-- Filterable destination cards
-- Smooth category transitions
-- Overlay effects on hover
-- Responsive grid layout
+- `public/CNAME` sets the custom domain.
+- `public/404.html` and the inline script in `index.html` work together. Without them, refreshing or deep-linking a URL like `/packages/goa-beach-paradise` would give a 404 on GitHub Pages.
 
-### Testimonials Carousel
-- Auto-advancing testimonials
-- Smooth transition animations
-- Star ratings display
-- Navigation controls and dots
+**To host somewhere else:** run `npm run build`, upload `dist/`, and set the host to serve `index.html` for every route (SPA fallback). After that, the three files above and the workflow can be deleted.
 
-### Contact Form
-- Professional form design
-- Real-time input validation
-- Glassmorphism styling
-- Animated background elements
+## Known gaps before production use
 
-## 📱 Responsive Design
-
-The website is fully responsive with breakpoints:
-- Mobile: 480px and below
-- Tablet: 768px and below
-- Desktop: 1024px and above
-- Large: 1200px and above
-
-## ⚡ Performance
-
-- **Lazy Loading**: Components load as needed
-- **Optimized Assets**: Compressed images and efficient code splitting
-- **Smooth Animations**: GPU-accelerated animations with GSAP
-- **Fast Build**: Vite provides instant HMR and fast builds
-
-## 🎭 Animation Details
-
-- **Scroll Triggers**: Elements animate as they enter viewport
-- **Hover Effects**: Interactive feedback on all clickable elements
-- **Page Transitions**: Smooth loading animations
-- **Micro-interactions**: Subtle animations for better UX
-
-## 🔧 Browser Support
-
-- Chrome 90+
-- Firefox 88+
-- Safari 14+
-- Edge 90+
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Open a Pull Request
-
-## 📞 Support
-
-For support or questions, please contact:
-- Email: kamatravelse@gmail.com
-- Phone: +91 99717 33192
-- Location: Jaipur, Rajasthan, India
-
----
-
-Built with ❤️ for amazing travel experiences
+- **Forms don't send anything.** The booking form and both contact forms only show a success message and then clear themselves. To receive enquiries, connect them to a form service or backend.
+- **Some images are hotlinked.** Destination, package and service images load from Unsplash URLs, and the footer's background images and animated GIFs load from a third-party Blogger address. Either can disappear without notice, so download them into `public/assets/`.
+- **Placeholders are still in the code:**
+  - The FAQ page shows the phone number `+91-XXXX-XXXX-XX`.
+  - The header's social links go to the generic home pages of Instagram, Facebook, YouTube and LinkedIn.
+  - The footer's social icons (Facebook, Instagram, X, YouTube) link to `#`.
+- **Some referenced files are missing:** `/vite.svg` (the favicon set in `index.html`) and `assets/images/hero-fallback.jpg` (used in `Header.jsx`).
+- **There are no tests and no linter set up.**
